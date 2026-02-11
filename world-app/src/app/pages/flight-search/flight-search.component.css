@@ -1,0 +1,247 @@
+.container {
+  position: relative; /* Wichtig!  Bezugspunkt für absolute Positionierung */
+  width: 100%;       /* Oder eine feste Breite */
+  height: 100%;      /* Oder eine feste Höhe für die Karte, anpassen! */
+}
+
+app-map {
+  display: block;    /* Wichtig, damit app-map die volle Höhe und Breite einnimmt */
+  width: 100%;
+  height: 100%;
+}
+
+.dropdown-container {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--gray2);
+  color: var(--white);
+  min-width: 280px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px var(--shadow);
+  z-index: 10;
+  padding: 6px 0;
+}
+
+.dropdown-item {
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: inherit;
+  transition: background 0.2s;
+}
+
+.dropdown-item:hover {
+  background-color: var(--gray1);
+}
+
+.flight-search-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.flight-popup-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.flight-search-box {
+  background: var(--white);
+  padding: 20px;
+  border-radius: 1em;
+  width: 320px;
+  max-height: 650px;
+  overflow-y: auto;
+  box-shadow: 0 8px 24px var(--shadow);
+}
+
+.flight-search-box h3,
+.flight-results-box h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 20px;
+  color: var(--gray1);
+}
+
+.flight-search-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.flight-search-box label {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  color: var(--gray1);
+}
+
+.flight-search-box input,
+.flight-search-box select {
+  padding: 10px;
+  border: 1px solid var(--gray5);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.flight-search-box button[type="submit"] {
+  margin-top: 12px;
+  background-color: var(--blue4);
+  color: var(--white);
+  border: none;
+  border-radius: 0.5em;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.flight-search-box button[type="button"] {
+  margin-top: 10px;
+  background-color: var(--gray6);
+  border: none;
+  border-radius: 0.5em;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.flight-search-box button[type="close"] {
+  margin-top: 10px;
+  background-color: var(--white);
+  color: var(--red);
+  border-color: var(--black);
+  border: solid 0.1em;
+  border-radius: 0.5em;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.flight-search-box button:hover {
+  background-color: var(--blue3);
+}
+
+.flight-search-box button[type="button"]:hover {
+  background-color: var(--gray5);
+}
+
+.flight-search-box button[type="close"]:hover {
+  background-color: var(--red-light);
+}
+
+.loading-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--gray6);
+  border-top: 2px solid var(--black);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.flight-results-box {
+  background: var(--white);
+  padding: 20px;
+  border-radius: 1em;
+  width: 320px;
+  max-height: 650px;
+  overflow-y: auto;
+  box-shadow: 0 8px 24px var(--shadow);
+}
+
+.flight-results-box ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.flight-results-box li {
+  margin-bottom: 12px;
+}
+
+.flight-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--gray7);
+}
+
+.flight-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.flight-item:last-child {
+  border-bottom: none;
+}
+
+.flight-airports {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.flight-times {
+  color: #555;
+  margin-bottom: 4px;
+}
+
+.flight-price {
+  font-weight: 600;
+  color: var(--white);
+  background-color: var(--blue4);
+  padding: 6px 12px;
+  border-radius: 8px;
+  min-width: 80px;
+  text-align: center;
+}
+
+.flight-error {
+  color: var(--red);
+  font-size: 14px;
+  text-align: center;
+}
+
+.input-error {
+  border-color: var(--red);
+  animation: shake 0.3s;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  50% { transform: translateX(3px); }
+  75% { transform: translateX(-3px); }
+  100% { transform: translateX(0); }
+}
+
+@media (max-width: 700px) {
+  .flight-search-box,
+  .flight-results-box {
+    width: 100%;
+    max-width: 420px;
+  }
+}

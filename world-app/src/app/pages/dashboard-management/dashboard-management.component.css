@@ -1,0 +1,128 @@
+.dashboard-wrapper {
+  padding-top: 4.5rem;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, var(--blue1) 0%, var(--blue3) 100%);
+  color: var(--white);
+  font-size: 16px;
+ }
+
+ .dashboard-title {
+  text-align: center;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+
+ .dashboard-content {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  padding: 0 1rem 1rem;
+}
+
+.charts {
+  flex: 1;
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+@media (min-width: 900px) {
+  .charts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.chart-box {
+  background: var(--white);
+  padding: 1rem;
+  border-radius: 1em;
+  box-shadow: 0 8px 24px var(--shadow);
+  color: var(--gray1);
+  transition: transform 0.2s ease;
+}
+
+.chart-box:hover {
+  transform: translateY(-4px);
+}
+
+ .chart-box h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.1rem;
+}
+
+.sidebar {
+  width: 250px;
+  background: var(--white);
+  padding: 1rem;
+  border-radius: 1em;
+  box-shadow: 0 8px 24px var(--shadow);
+  color: var(--gray1);
+}
+
+.sidebar h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+
+ .sidebar ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0 0 1rem 0;
+  font-size: 14px;
+}
+
+.sidebar li {
+  margin-top: 1rem;
+}
+
+.sidebar button {
+  padding: 6px;
+  background-color: var(--blue4);
+  color: var(--white);
+  border: none;
+  border-radius: 0.5em;
+  cursor: pointer;
+ }
+
+ .sidebar button:hover {
+  background-color: var(--blue3);
+}
+
+.disclaimer {
+  margin-top: 1rem;
+  padding: 0.5rem;
+  border-radius: 0.5em;
+  background-color: var(--yellow-light);
+  border: solid var(--yellow-dark);
+  color: var(--yellow-dark);
+  font-size: 0.9rem;
+}
+
+.kpi-wrapper {
+  background: var(--white);
+  padding: 1rem;
+  border-radius: 1em;
+  box-shadow: 0 8px 24px var(--shadow);
+  color: var(--gray1);
+}
+
+canvas {
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+}
+
+/* Für mittlere Bildschirme */
+@media (max-width: 768px) {
+  .dashboard-content {
+    flex-direction: column;
+  }
+}
+
+/* Für kleine Bildschirme (z. B. Smartphones) */
+@media (max-width: 480px) {
+  .sidebar {
+    width: auto;
+  }
+}

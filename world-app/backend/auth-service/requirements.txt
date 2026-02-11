@@ -1,0 +1,6 @@
+Flask
+bcrypt
+python-dotenv
+flask-cors
+requests
+flask_monitoringdashboard

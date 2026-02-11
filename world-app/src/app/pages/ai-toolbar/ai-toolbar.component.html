@@ -1,0 +1,43 @@
+<div class="aiToolbar" [class.visible]="aiToolbarVisible" (mouseenter)="showAiToolbar()" (mouseleave)="startAiToolbarFadeTimer()">
+    <div class="aiToolbar-group">
+      <div class="recommendation-button-wrapper">
+        <button (click)="onMainAction()" [disabled]="isLoading">
+          <span>{{ mode === 'map' ? 'Empfehlungen generieren' : 'Flüge suchen' }}</span>
+          <span *ngIf="isLoading" class="loading-spinner"></span>
+          <span
+            *ngIf="mode === 'map' && recommendationsList.length > 0"
+            class="dropdown-icon"
+            (click)="toggleDropdown($event)">
+            ▼
+          </span>
+        </button>
+  
+        <div class="recommendation-dropdown" *ngIf="dropdownOpen">
+          <ul>
+            <li 
+              *ngFor="let rec of recommendationsList" 
+              (click)="flyToRecommendation(rec)">
+              {{ rec.type }}: {{ rec.city }}, {{ rec.country }}
+            </li>
+          </ul>
+        </div>
+      </div>
+  
+      <select (change)="flyToLocation($event)">
+        <option disabled selected>Ort auswählen...</option>
+        <option 
+          *ngFor="let loc of getAllDropdownLocations(); let i = index" 
+          [value]="i">
+          {{ loc.label }}
+        </option>
+      </select>
+  
+      <input
+        type="text"
+        [(ngModel)]="searchQuery"
+        placeholder="Stadt, Land suchen..."
+        (keydown.enter)="searchAndAddMarker()"
+        class="search-input"
+      />
+    </div>
+  </div>

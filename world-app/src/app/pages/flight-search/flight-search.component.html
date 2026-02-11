@@ -1,0 +1,91 @@
+<div class="container">
+    <app-map [toolbarMode]="'flight'" (flightSearchRequested)="openFlightSearch()"></app-map>
+
+    <!-- Flug-Suchformular -->
+    <div class="flight-search-overlay" *ngIf="flightFormVisible" (click)="closeFlightSearch()">
+        <div class="flight-popup-container" (click)="$event.stopPropagation()">
+            <div class="flight-search-box">
+            <h3>Flugsuche</h3>
+            <form (ngSubmit)="searchFlights()">
+            <label>Von
+                <input [(ngModel)]="flightOrigin" name="origin" required
+                       (ngModelChange)="clearError('origin')"
+                       [ngClass]="{ 'input-error': formErrors.origin }" 
+                       placeholder="IATA-Code eintragen (z.B. FRA)"/>
+            </label>
+            <label>Nach
+                <input [(ngModel)]="flightDestination" name="destination" required
+                       (ngModelChange)="clearError('destination')"
+                       [ngClass]="{ 'input-error': formErrors.destination }" 
+                       placeholder="IATA-Code eintragen (z.B. JFK)"/>
+            </label>
+            <label>Datum
+                <input type="date" [(ngModel)]="flightDate" name="date" required
+                       (ngModelChange)="clearError('date')"
+                       [ngClass]="{ 'input-error': formErrors.date }" />
+            </label>
+            <label>Reiseart
+                <select [(ngModel)]="flightTrip" name="trip">
+                <option value="one-way">One-Way</option>
+                </select>
+            </label>
+            <label>Sitzklasse
+                <select [(ngModel)]="flightSeat" name="seat">
+                <option value="economy">Economy</option>
+                <option value="premium-economy">Premium Economy</option>
+                <option value="business">Business</option>
+                <option value="first">First</option>
+                </select>
+            </label>
+            <label>Erwachsene
+                <input type="number" [(ngModel)]="flightAdults" name="adults" min="1" />
+            </label>
+            <label>Kinder
+                <input type="number" [(ngModel)]="flightChildren" name="children" min="0" />
+            </label>
+            <label>
+                <input type="checkbox" [(ngModel)]="autoIata" name="autoIata" /> Automatische IATA-Suche
+            </label>
+            <label>Flughafen- bzw. Städtename (falls IATA-Code nicht bekannt)
+                <input [(ngModel)]="airportNameSearch" name="airportNameSearch"
+                placeholder="z. B. Stuttgart"/>
+            </label>
+            <button type="button" (click)="findAirportCode(airportNameSearch)">IATA-Code suchen</button>
+            <div *ngIf="foundIataCodes.length">Gefundene Codes: {{ foundIataCodes.join(', ') }}</div>
+            <div *ngIf="iataSearchError" class="flight-error">{{ iataSearchError }}</div>
+            <div *ngIf="bookingError" class="flight-error">{{ bookingError }}</div>
+            <button type="submit" [disabled]="isLoading">
+                Suchen
+                <span *ngIf="isLoading" class="loading-spinner"></span>
+            </button>
+            <button type="button" (click)="openBookingPage()">Direkt zur Buchungsseite</button>
+            <button type="button" (click)="resetFlightSearch()">Zurücksetzen</button>
+            <button type="close" (click)="closeFlightSearch()">Schließen</button>
+            </form>
+            </div>
+            <div class="flight-results-box" *ngIf="flightResultsVisible" (click)="$event.stopPropagation()">
+            <h3>Ergebnisse</h3>
+            <div *ngIf="flightError" class="flight-error">{{ flightError }}</div>
+            <ul class="flight-list">
+                <li *ngFor="let r of flightResultsList" class="flight-item">
+                <div class="flight-info">
+                        <div class="flight-airports">
+                            {{ flightOrigin.toUpperCase() }} → {{ flightDestination.toUpperCase() }}
+                        </div>
+                        <div class="flight-times">
+                            {{ r.departure }} → {{ r.arrival }}
+                        </div>
+                    </div>
+                    <div class="flight-price">{{ r.price }}</div>
+                </li>
+            </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Booking Overlay -> not working as Expedia blocks iframes 
+ <div class="booking-overlay" *ngIf="bookingVisible" (click)="closeBookingOverlay()">
+    <p> {{ flightBookingURL }}</p>
+    <iframe class="booking-iframe" [src]="flightBookingURLSafe"></iframe>
+</div> -->
